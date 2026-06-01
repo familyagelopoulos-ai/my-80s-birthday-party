@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE REALS // 80s PARTY</title>
+    <style>
+        body { 
+            background: #050505; color: #fff; font-family: 'Courier New', Courier, monospace; 
+            text-align: center; padding: 20px; display: flex; flex-direction: column; 
+            align-items: center; min-height: 100vh; margin: 0; text-transform: uppercase;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+        .neon-title { 
+            font-size: 3.5em; color: #fff;
+            text-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 30px #ff00de;
+            animation: flicker 1.5s infinite alternate;
+            margin-bottom: 20px;
+        }
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.3; }
+        }
+        .neon-title sub { font-size: 0.5em; vertical-align: middle; }
+        .intro { font-size: 1em; max-width: 400px; color: #aaa; margin-bottom: 20px; border: 1px solid #333; padding: 15px; }
+        #countdown { font-size: 1.2em; color: #00ffcc; margin: 15px; text-shadow: 0 0 5px #00ffcc; }
+        input, textarea { background: #111; border: 2px solid #00ffcc; color: #fff; padding: 10px; width: 220px; text-align: center; margin-bottom: 15px; font-family: inherit; }
+        textarea { height: 70px; resize: none; text-transform: none; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; }
+        button { background: #111; border: 2px solid #ff00de; color: #ff00de; padding: 12px 20px; cursor: pointer; transition: 0.3s; width: 240px; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        button:hover { background: #ff00de; color: #fff; box-shadow: 0 0 15px #ff00de; }
+        a { color: #00ffcc; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <h1 class="neon-title">80<sub>s</sub> PARTY</h1>
+    
+    <div class="intro">
+        <p>Κλείνω τα 14 και φέτος αποφάσισα να κάνω μια αλλαγή. Αντί για το καθιερωμένο μεγάλο πάρτι, αποφάσισα να μαζέψω τους <strong>Reals</strong> για να γιορτάσουμε μαζί.</p>
+        <p>Στις 27/06, ταξιδεύουμε πίσω στα 80s με μουσική, καλή διάθεση και βουτιές.</p>
+        <p><strong>Ώρα:</strong> 19:00.</p>
+        <p><strong>Τοποθεσία:</strong> Στο σπίτι μου - <a href="https://maps.app.goo.gl/6tJL6QLypsm1AwNF9?g_st=ic" target="_blank">Δες το στίγμα εδώ</a></p>
+        <p><em>(Μην ξεχάσετε το μαγιό σας).</em></p>
+    </div>
+
+    <div id="countdown">LOADING...</div>
+    
+    <input type="text" id="name" placeholder="Το όνομά σου...">
+    <textarea id="songs" placeholder="Πρότεινε 1-5 τραγούδια..."></textarea>
+    
+    <div class="btn-group">
+        <button onclick="respond('ΝΑΙ, ΕΡΧΟΜΑΙ!')">ΝΑΙ, ΕΡΧΟΜΑΙ! ⚡</button>
+        <button onclick="respond('ΔΕΝ ΜΠΟΡΩ')">ΔΕΝ ΜΠΟΡΩ 💔</button>
+        <button onclick="respond('ΙΣΩΣ...')">ΙΣΩΣ... 🤔</button>
+    </div>
+
+    <script>
+        const eventDate = new Date("June 27, 2026 19:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = eventDate - now;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("countdown").innerHTML = days + " ΜΕΡΕΣ ΜΕΧΡΙ ΤΟ ΠΑΡΤΥ";
+        }, 1000);
+
+        function respond(status) {
+            const name = document.getElementById("name").value;
+            const songs = document.getElementById("songs").value;
+            const myNumber = "6977733333"; // <-- ΒΑΛΕ ΤΟ ΝΟΥΜΕΡΟ ΣΟΥ ΕΔΩ
+            if(!name) { alert("Γράψε το όνομά σου πρώτα!"); return; }
+            const message = "Είμαι ο/η " + name + " και η απάντησή μου είναι: " + status + (songs ? "\nΤραγούδια: " + songs : "");
+            window.location.href = "sms:" + myNumber + "?body=" + encodeURIComponent(message);
+        }
+    </script>
+</body>
+</html>
